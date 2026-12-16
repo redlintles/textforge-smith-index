@@ -1,0 +1,6 @@
+var name = 'TextForge';
+tbs;
+raw "\s+" ' ';
+cfw;
+ate ' — processed by {{name}}';
+iter 2 times ate '!';
