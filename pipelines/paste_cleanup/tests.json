@@ -1,0 +1,18 @@
+[
+  {
+    "start": "“An exam-\nple” of text…  \n\n\n\nNext",
+    "expected": "\"An example\" of text...\n\nNext\n"
+  },
+  {
+    "start": "soft­\nware is\nhere",
+    "expected": "software is here\n"
+  },
+  {
+    "start": "- one\n- two",
+    "expected": "- one\n- two\n"
+  },
+  {
+    "start": "",
+    "expected": ""
+  }
+]
