@@ -1,0 +1,30 @@
+// The rest of a tag, accepting > inside quoted attributes (\x22 and \x27).
+val rest = '(?:\x22[^\x22]*\x22|\x27[^\x27]*\x27|[^\x22\x27>])*>';
+// Content that is not text of the page.
+rmp '(?s)<!--.*?-->';
+rmp '(?is)<script\b{{rest}}.*?</script\s*>';
+rmp '(?is)<style\b{{rest}}.*?</style\s*>';
+rmp '(?is)<head\b{{rest}}.*?</head\s*>';
+// In HTML, any sequence of spaces and line breaks is worth one space.
+raw '\s+' ' ';
+// Links and spans go first, so that they do not separate the block tags.
+rmp '(?i)</?(?:a|span)\b{{rest}}';
+// Block tags become line breaks; several in a row are worth a single one.
+val line = '(?:div|ul|ol|li|dl|dt|dd|tr|thead|tbody|tfoot|form|figure|figcaption)';
+raw '(?i)(?: ?</?{{line}}\b{{rest}})* ?<li\b{{rest}}(?: ?<(?:p|div)\b{{rest}})*' "\n- ";
+raw '(?i)</?(?:p|h[1-6]|blockquote|table|pre|section|article|header|footer|main|nav|hr)\b{{rest}}' "\n\n";
+raw '(?i)</t[dh]\s*>' ' ';
+raw '(?i)(?: ?</?{{line}}\b{{rest}})+' "\n";
+raw '(?i)<br\b{{rest}}' "\n";
+// The others go away; "a < b" stays, since a tag starts with a letter, /, ! or ?.
+rmp '<[/!?]?[a-zA-Z]{{rest}}';
+// Entities come last, so that &lt;b&gt; becomes <b> instead of vanishing.
+htmlu;
+raw '\x{00A0}' ' ';
+raw '(?m)^[ \t]+|[ \t]+$' '';
+raw ' {2,}' ' ';
+// A block inside a list item starts on the line of its marker.
+raw '(?m)^-\n+([^\s-])' '- $1';
+raw "\n{3,}" "\n\n";
+raw '\A\n+|\n+\z' '';
+raw '([^\n])\z' "$1\n";
