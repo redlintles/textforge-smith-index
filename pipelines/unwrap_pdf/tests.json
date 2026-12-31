@@ -1,0 +1,34 @@
+[
+  {
+    "start": "This is an exam-\nple of\ntext.\n\nAnother paragraph.\n",
+    "expected": "This is an example of text.\n\nAnother paragraph.\n"
+  },
+  {
+    "start": "Items:\n- one\n- two that\n  continues\n1. three",
+    "expected": "Items:\n- one\n- two that continues\n1. three\n"
+  },
+  {
+    "start": "page one\n\fcontinues",
+    "expected": "page one continues\n"
+  },
+  {
+    "start": "a\r\nb\r\n\r\nc",
+    "expected": "a b\n\nc\n"
+  },
+  {
+    "start": "co-op stays\nAnglo-\nSaxon",
+    "expected": "co-op stays Anglo- Saxon\n"
+  },
+  {
+    "start": "",
+    "expected": ""
+  },
+  {
+    "start": "infor-\nmação",
+    "expected": "informação\n"
+  },
+  {
+    "start": "\n\n\nstart\n\n\n\nend",
+    "expected": "start\n\nend\n"
+  }
+]
