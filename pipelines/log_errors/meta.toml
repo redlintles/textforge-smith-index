@@ -1,5 +1,5 @@
 name = "log_errors"
-version = "0.1.0"
+version = "0.1.1"
 author = "redlintles"
 description = "Keeps only the warning and error lines of a log"
 min_version = "0.5.0"

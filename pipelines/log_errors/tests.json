@@ -22,5 +22,13 @@
   {
     "start": "all good\n",
     "expected": ""
+  },
+  {
+    "start": "\u001b[1m\u001b[31merror[E0382]\u001b[0m: moved\n\u001b[33mwarn\u001b[39m: old\nmain.c:3:5: error: bad\n",
+    "expected": "\u001b[1m\u001b[31merror[E0382]\u001b[0m: moved\n\u001b[33mwarn\u001b[39m: old\nmain.c:3:5: error: bad\n"
+  },
+  {
+    "start": "2026-01-01T10:00:00Z error x\n2026-01-01T10:00:00Z info no error here\nTypeError: y\nnpm ERR! z\n0 errors: fine\n",
+    "expected": "2026-01-01T10:00:00Z error x\nTypeError: y\nnpm ERR! z\n"
   }
 ]
