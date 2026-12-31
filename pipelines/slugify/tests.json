@@ -1,0 +1,30 @@
+[
+  {
+    "start": "Olá, Mundo! Café & Cia.",
+    "expected": "ola-mundo-cafe-cia"
+  },
+  {
+    "start": "First Title\nSecond -- Title!\n",
+    "expected": "first-title\nsecond-title\n"
+  },
+  {
+    "start": "  C++  ",
+    "expected": "c"
+  },
+  {
+    "start": "don't_stop 100%",
+    "expected": "don-t-stop-100"
+  },
+  {
+    "start": "ﬁne Ｗide",
+    "expected": "fine-wide"
+  },
+  {
+    "start": "日本語",
+    "expected": ""
+  },
+  {
+    "start": "Ação número 1º",
+    "expected": "acao-numero-1o"
+  }
+]

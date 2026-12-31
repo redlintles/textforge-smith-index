@@ -1,0 +1,7 @@
+// nfkc replaces compatibility forms (º, ﬁ, wide letters) with the common ones.
+unorm nfkc;
+tasc;
+// Everything else only separates words, and jkbc joins them: lowercase, with
+// hyphens between them and none at the ends.
+raw '[^a-zA-Z0-9]+' ' ';
+jkbc;
