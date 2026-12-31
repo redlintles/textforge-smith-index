@@ -18,4 +18,5 @@ See **the** [docs](x.md).      See the docs.
 - **Code is treated like text.** The fences go away and the lines stay, but a `*` or `_` around a word, or a `#` at the start of a line, is removed as if it were formatting. `snake_case` is safe.
 - **Tables keep the `|` between cells.** Only the line of dashes is removed.
 - **Inline HTML stays.** Run `strip_html` afterwards if you need to remove it, knowing that it also joins lines.
+- **HTML entities stay**, such as `&copy;`.
 - **Emphasis must open and close on the same line.**

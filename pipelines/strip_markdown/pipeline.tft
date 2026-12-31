@@ -1,19 +1,22 @@
 raw "\r\n?" "\n";
-// An escaped symbol (\*) is text: it is kept as NUL + a letter until the end.
+// An escaped symbol (\*) is text: it is kept as NUL + a mark until the end.
 rmp '\x00';
-raw '\\\*' "\0s";
-raw '\\_' "\0u";
-raw '\\`' "\0g";
-raw '\\#' "\0h";
-raw '\\\[' "\0o";
-raw '\\\]' "\0c";
-// Blocks: YAML front matter, code fences, rules, and table and link definition
-// lines. \x5b is [, because TextForge reads two [ together as an expression.
+rmapd hide add '\\\\' "\0/";
+rmapd hide add '\\\*' "\0:";
+rmapd hide add '\\_' "\0-";
+rmapd hide add '\\`' "\0'";
+rmapd hide add '\\#' "\0=";
+rmapd hide add '\\\[' "\0,";
+rmapd hide add '\\\]' "\0;";
+rmape hide;
+// YAML front matter, and then the lines that are only formatting: code fences,
+// rules, the line of dashes of a table and link definitions. \x5b is [, because
+// TextForge reads two [ together as an expression.
 rmp '\A---\n(?s:.*?)\n---\n';
-rmp '(?m)^[ \t]*(?:```|~~~).*\n?';
-rmp '(?m)^ {0,3}(?:=+|(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})$\n?';
-rmp '(?m)^[ \t]*\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)+\|?[ \t]*$\n?';
-rmp '(?m)^ {0,3}\x5b[^\]\n]+\]:[ \t]+\S.*$\n?';
+dlm '^[ \t]*(?:```|~~~)';
+dlm '^ {0,3}(?:=+|(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})$';
+dlm '^[ \t]*\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)+\|?[ \t]*$';
+dlm '^ {0,3}\x5b[^\]]+\]:[ \t]+\S';
 // Marks at the start of the line.
 rmp '(?m)^(?: {0,3}>[ \t]?)+';
 raw '(?m)^ {0,3}#{1,6}[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$' '$1';
@@ -29,12 +32,14 @@ raw '~~([^~\n]+)~~' '$1';
 iter 3 times raw '(?m)(^|[^\w*])\*{1,3}([^\s*](?:[^*\n]*[^\s*])?)\*{1,3}([^\w*]|$)' '$1$2$3';
 iter 3 times raw '(?m)(^|[^\w])_{1,3}([^\s_](?:[^_\n]*[^\s_])?)_{1,3}([^\w]|$)' '$1$2$3';
 // Brings the escaped symbols back and removes the other backslashes.
-raw '\\([\\{}()+.!|>~-])' '$1';
-raw '\x00s' '*';
-raw '\x00u' '_';
-raw '\x00g' '`';
-raw '\x00h' '#';
-raw '\x00o' '[';
-raw '\x00c' ']';
+rmapd show add '\x00/' '\';
+rmapd show add '\x00:' '*';
+rmapd show add '\x00-' '_';
+rmapd show add "\x00'" '`';
+rmapd show add '\x00=' '#';
+rmapd show add '\x00,' '[';
+rmapd show add '\x00;' ']';
+rmapd show add '\\([{}()+.!|>~-])' '$1';
+rmape show;
 raw "\n{3,}" "\n\n";
 raw '\A\n+' '';
