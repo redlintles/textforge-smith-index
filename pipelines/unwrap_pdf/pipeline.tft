@@ -1,16 +1,16 @@
-// The NUL character marks the breaks that must stay, so the text cannot have one.
-rmp '\x00';
 raw "\r\n?" "\n";
 // A page break does not split a paragraph that continues on the next page.
 raw '\n?\x0C' "\n";
 raw '(?m)[ \t]+$' '';
 raw '\A\n+|\n+\z' '';
+// What each line break becomes. The map reads the original text only once, so a
+// break that one rule keeps is not touched by the next ones.
 // A word cut at the end of the line: "exam-" + "ple".
-raw '(\p{L})[-\x{2010}\x{00AD}]\n[ \t]*(\p{Ll})' '$1$2';
+rmapd breaks add '(\p{L})[-\x{2010}\x{00AD}]\n[ \t]*(\p{Ll})' '$1$2';
 // Breaks that stay: between paragraphs and before list items.
-raw '\n{2,}' "\0\0";
-raw '\n([ \t]*(?:[-*•–]|\d{1,3}[.)])[ \t])' "\0$1";
+rmapd breaks add '\n{2,}' "\n\n";
+rmapd breaks add '\n([ \t]*(?:[-*•–]|\d{1,3}[.)])[ \t])' "\n$1";
 // The others only exist because of the page width.
-raw '\n[ \t]*' ' ';
-raw '\x00' "\n";
+rmapd breaks add '\n[ \t]*' ' ';
+rmape breaks;
 raw '([^\n])\z' "$1\n";
