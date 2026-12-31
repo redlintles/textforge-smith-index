@@ -1,5 +1,5 @@
 name = "strip_html"
-version = "0.1.0"
+version = "0.1.1"
 author = "redlintles"
 description = "Extracts the readable text of an HTML page or fragment"
 min_version = "0.5.0"
