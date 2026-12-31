@@ -1,0 +1,26 @@
+[
+  {
+    "start": "10:00 INFO ok\n10:01 ERROR failed\n10:02 DEBUG x\n10:03 WARN disk\n",
+    "expected": "10:01 ERROR failed\n10:03 WARN disk\n"
+  },
+  {
+    "start": "level=info msg=a\nlevel=warn msg=b\n{\"severity\":\"error\"}\n{\"level\": \"debug\"}\n",
+    "expected": "level=warn msg=b\n{\"severity\":\"error\"}\n"
+  },
+  {
+    "start": "finished without error\n[error] stopped\nerror: not found\n",
+    "expected": "[error] stopped\nerror: not found\n"
+  },
+  {
+    "start": "\u001b[31mERROR\u001b[0m red\nTERRORS\n",
+    "expected": "\u001b[31mERROR\u001b[0m red\n"
+  },
+  {
+    "start": "ERROR boom\n  at main.go:10\n",
+    "expected": "ERROR boom\n"
+  },
+  {
+    "start": "all good\n",
+    "expected": ""
+  }
+]
