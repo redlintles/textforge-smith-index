@@ -1,0 +1,26 @@
+[
+  {
+    "start": "4111111111111111",
+    "expected": "************1111"
+  },
+  {
+    "start": "abcde\nabcd\na\n\n",
+    "expected": "*bcde\n****\n*\n\n"
+  },
+  {
+    "start": "  key12345  \r\n",
+    "expected": "****2345\r\n"
+  },
+  {
+    "start": "ab cd ef",
+    "expected": "****d ef"
+  },
+  {
+    "start": "çãéíõ",
+    "expected": "*ãéíõ"
+  },
+  {
+    "start": "sk_live_abc123",
+    "expected": "**********c123"
+  }
+]
