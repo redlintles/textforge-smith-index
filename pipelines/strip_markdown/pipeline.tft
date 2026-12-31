@@ -1,0 +1,40 @@
+raw "\r\n?" "\n";
+// An escaped symbol (\*) is text: it is kept as NUL + a letter until the end.
+rmp '\x00';
+raw '\\\*' "\0s";
+raw '\\_' "\0u";
+raw '\\`' "\0g";
+raw '\\#' "\0h";
+raw '\\\[' "\0o";
+raw '\\\]' "\0c";
+// Blocks: YAML front matter, code fences, rules, and table and link definition
+// lines. \x5b is [, because TextForge reads two [ together as an expression.
+rmp '\A---\n(?s:.*?)\n---\n';
+rmp '(?m)^[ \t]*(?:```|~~~).*\n?';
+rmp '(?m)^ {0,3}(?:=+|(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})$\n?';
+rmp '(?m)^[ \t]*\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)+\|?[ \t]*$\n?';
+rmp '(?m)^ {0,3}\x5b[^\]\n]+\]:[ \t]+\S.*$\n?';
+// Marks at the start of the line.
+rmp '(?m)^(?: {0,3}>[ \t]?)+';
+raw '(?m)^ {0,3}#{1,6}[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$' '$1';
+raw '(?m)^([ \t]*)[*+][ \t]+' '$1- ';
+// Only the text of images and links stays.
+raw '!\[([^\]\n]*)\]\((?:[^()\n]|\([^()\n]*\))*\)' '$1';
+raw '\[([^\]\n]+)\]\((?:[^()\n]|\([^()\n]*\))*\)' '$1';
+raw '\[([^\]\n]+)\]\x5b[^\]\n]*\]' '$1';
+raw '<((?:https?://|mailto:)[^>\s]+)>' '$1';
+// Emphasis. Repeated because ** may contain *, and *a* *b* share the space.
+raw '`+([^`\n]+)`+' '$1';
+raw '~~([^~\n]+)~~' '$1';
+iter 3 times raw '(?m)(^|[^\w*])\*{1,3}([^\s*](?:[^*\n]*[^\s*])?)\*{1,3}([^\w*]|$)' '$1$2$3';
+iter 3 times raw '(?m)(^|[^\w])_{1,3}([^\s_](?:[^_\n]*[^\s_])?)_{1,3}([^\w]|$)' '$1$2$3';
+// Brings the escaped symbols back and removes the other backslashes.
+raw '\\([\\{}()+.!|>~-])' '$1';
+raw '\x00s' '*';
+raw '\x00u' '_';
+raw '\x00g' '`';
+raw '\x00h' '#';
+raw '\x00o' '[';
+raw '\x00c' ']';
+raw "\n{3,}" "\n\n";
+raw '\A\n+' '';

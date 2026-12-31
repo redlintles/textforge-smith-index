@@ -1,0 +1,42 @@
+[
+  {
+    "start": "# Title\n\nSee **the** [docs](x.md).\n* item with `code`\n",
+    "expected": "Title\n\nSee the docs.\n- item with code\n"
+  },
+  {
+    "start": "*a* *b* ***c*** __d__ ~~e~~ snake_case_name 2 * 3 * 4",
+    "expected": "a b c d e snake_case_name 2 * 3 * 4"
+  },
+  {
+    "start": "\\*not emphasis\\* \\# \\[x\\]",
+    "expected": "*not emphasis* # [x]"
+  },
+  {
+    "start": "---\ntitle: x\n---\n\nText\n\n---\n\nEnd",
+    "expected": "Text\n\nEnd"
+  },
+  {
+    "start": "> quote\n>> nested\n\n![alt](i.png) <https://a.com/b_c>",
+    "expected": "quote\nnested\n\nalt https://a.com/b_c"
+  },
+  {
+    "start": "| a | b |\n|---|---|\n| 1 | 2 |",
+    "expected": "| a | b |\n| 1 | 2 |"
+  },
+  {
+    "start": "```go\nx := 1\n```\n",
+    "expected": "x := 1\n"
+  },
+  {
+    "start": "Title\n=====\n[ref][1] and [w](https://e.org/a_(b))\n\n[1]: https://e.org\n",
+    "expected": "Title\nref and w\n\n"
+  },
+  {
+    "start": "**bold with *inner* text**",
+    "expected": "bold with inner text"
+  },
+  {
+    "start": "",
+    "expected": ""
+  }
+]
