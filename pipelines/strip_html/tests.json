@@ -1,0 +1,50 @@
+[
+  {
+    "start": "<h1>Hello</h1><p>Tom &amp; <b>Ana</b></p><ul><li>one<li>two</ul>",
+    "expected": "Hello\n\nTom & Ana\n\n- one\n- two\n"
+  },
+  {
+    "start": "<head><title>x</title></head><script>if (a > b) {}</script><style>p{}</style><!-- c --><p>ok</p>",
+    "expected": "ok\n"
+  },
+  {
+    "start": "<a title=\"a > b\" href='x'>link</a> and 1 < 2",
+    "expected": "link and 1 < 2\n"
+  },
+  {
+    "start": "&lt;b&gt; caf&eacute;",
+    "expected": "<b> café\n"
+  },
+  {
+    "start": "one<br>two<br/>three",
+    "expected": "one\ntwo\nthree\n"
+  },
+  {
+    "start": "<table><tr><td>a</td><td>b</td></tr><tr><td>c</td></tr></table>",
+    "expected": "a b\nc\n"
+  },
+  {
+    "start": "",
+    "expected": ""
+  },
+  {
+    "start": "<header>top</header><p>x</p>",
+    "expected": "top\n\nx\n"
+  },
+  {
+    "start": "<script>var a = '<!--';</script><p>kept</p><!-- <script> --><p>also</p>",
+    "expected": "kept\n\nalso\n"
+  },
+  {
+    "start": "<ul><li><a href='#'><div>Top</div></a></li><li></li><li>b</li></ul>",
+    "expected": "- Top\n- b\n"
+  },
+  {
+    "start": "<div>a</div>\n<div>b</div>",
+    "expected": "a\nb\n"
+  },
+  {
+    "start": "<ul>\n <li><p>one</p></li>\n <li class='x'>two <ol><li>in</ol></li>\n</ul>",
+    "expected": "- one\n\n- two\n- in\n"
+  }
+]

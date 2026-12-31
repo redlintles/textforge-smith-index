@@ -1,0 +1,35 @@
+// The rest of a tag, accepting > inside quoted attributes (\x22 and \x27).
+val rest = '(?:\x22[^\x22]*\x22|\x27[^\x27]*\x27|[^\x22\x27>])*>';
+// Content that is not text of the page. In a map, whichever starts first wins, so
+// a <!-- inside a script is not taken for a comment, nor the other way around.
+rmapd junk add '(?s)<!--.*?-->' '';
+rmapd junk add '(?is)<script\b{{rest}}.*?</script\s*>' '';
+rmapd junk add '(?is)<style\b{{rest}}.*?</style\s*>' '';
+rmape junk;
+rmp '(?is)<head\b{{rest}}.*?</head\s*>';
+// In HTML, any sequence of spaces and line breaks is worth one space.
+raw '\s+' ' ';
+// Links and spans go first, so that they do not separate the block tags.
+rmp '(?i)</?(?:a|span)\b{{rest}}';
+// What each tag becomes. Several line tags in a row are worth a single break,
+// even with table cells between them.
+val line = '(?:div|ul|ol|li|dl|dt|dd|tr|thead|tbody|tfoot|form|figure|figcaption)';
+val cells = '(?: ?</?t[dh]\b{{rest}})*';
+rmapd tags add '(?i)(?:{{cells}} ?</?{{line}}\b{{rest}})*{{cells}} ?<li\b{{rest}}(?: ?<(?:p|div)\b{{rest}})*' "\n- ";
+rmapd tags add '(?i)</?(?:p|h[1-6]|blockquote|table|pre|section|article|header|footer|main|nav|hr)\b{{rest}}' "\n\n";
+rmapd tags add '(?i)(?:{{cells}} ?</?{{line}}\b{{rest}})+{{cells}}' "\n";
+rmapd tags add '(?i)<br\b{{rest}}' "\n";
+rmapd tags add '(?i)</t[dh]\s*>' ' ';
+// The others go away; "a < b" stays, since a tag starts with a letter, /, ! or ?.
+rmapd tags add '<[/!?]?[a-zA-Z]{{rest}}' '';
+rmape tags;
+// Entities come last, so that &lt;b&gt; becomes <b> instead of vanishing.
+htmlu;
+raw '\x{00A0}' ' ';
+raw '(?m)^[ \t]+|[ \t]+$' '';
+raw ' {2,}' ' ';
+// A block inside a list item starts on the line of its marker.
+raw '(?m)^-\n+([^\s-])' '- $1';
+raw "\n{3,}" "\n\n";
+raw '\A\n+|\n+\z' '';
+raw '([^\n])\z' "$1\n";
