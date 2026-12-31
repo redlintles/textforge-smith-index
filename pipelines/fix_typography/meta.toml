@@ -1,0 +1,10 @@
+name = "fix_typography"
+version = "0.1.0"
+author = "redlintles"
+description = "Replaces curly quotes, special spaces and invisible characters with plain ones"
+min_version = "0.5.0"
+read_mode = "all"
+limitations = [
+  "keeps en and em dashes and angle quotes (« »)",
+  "removes direction marks, which can change how Arabic or Hebrew mixed with Latin text is displayed",
+]
