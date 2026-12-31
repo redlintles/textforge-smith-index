@@ -1,0 +1,14 @@
+[
+  {
+    "start": "\u001b[32mINFO\u001b[0m login ana@example.com from +55 11 91234-5678",
+    "expected": "INFO login [EMAIL] from [PHONE]"
+  },
+  {
+    "start": "cpf=123.\u001b[1m456\u001b[0m.789-09",
+    "expected": "cpf=[CPF]"
+  },
+  {
+    "start": "a\nb@c.io\n",
+    "expected": "a\n[EMAIL]\n"
+  }
+]
