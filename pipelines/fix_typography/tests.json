@@ -20,6 +20,10 @@
     "expected": "one\ntwo"
   },
   {
+    "start": "−5 co‐op rock ʼnʼ roll",
+    "expected": "-5 co-op rock 'n' roll"
+  },
+  {
     "start": "👩‍💻",
     "expected": "👩‍💻"
   },

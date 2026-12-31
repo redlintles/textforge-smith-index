@@ -1,11 +1,11 @@
 // Invisible: zero width space, BOM, soft hyphen and direction marks.
-rmp '[\x{200B}\x{2060}\x{FEFF}\x{00AD}\x{200E}\x{200F}\x{202A}-\x{202E}\x{2066}-\x{2069}]';
+rmp '[\x{200B}\x{2060}\x{FEFF}\x{00AD}\x{200E}\x{200F}\x{061C}\x{202A}-\x{202E}\x{2061}-\x{2064}\x{2066}-\x{2069}]';
 // Special spaces, Unicode line and paragraph separators, curly quotes, the
-// ellipsis and the non-breaking hyphen.
+// ellipsis, the typographic hyphens and the minus sign.
 rmapd plain add '[\x{00A0}\x{1680}\x{2000}-\x{200A}\x{202F}\x{205F}\x{3000}]' ' ';
 rmapd plain add '[\x{2028}\x{2029}]' "\n";
 rmapd plain add '[“”„‟]' '"';
-rmapd plain add '[‘’‚‛]' "'";
+rmapd plain add '[‘’‚‛ʼ]' "'";
 rmapd plain add '…' '...';
-rmapd plain add '\x{2011}' '-';
+rmapd plain add '[\x{2010}\x{2011}\x{2212}]' '-';
 rmape plain;
