@@ -1,0 +1,30 @@
+[
+  {
+    "start": "\u001b[1;31merror\u001b[0m: failed",
+    "expected": "error: failed"
+  },
+  {
+    "start": "\u001b]0;my title\u0007prompt$ ls",
+    "expected": "prompt$ ls"
+  },
+  {
+    "start": "\u001b]8;;https://e.org\u001b\\link\u001b]8;;\u001b\\",
+    "expected": "link"
+  },
+  {
+    "start": "\u001b[2K\u001b[1Gok\u001b(B done",
+    "expected": "ok done"
+  },
+  {
+    "start": "\u001b[38;5;196mred\u001b[m [not a code]",
+    "expected": "red [not a code]"
+  },
+  {
+    "start": "a\n\u001b[32mb\u001b[0m\n",
+    "expected": "a\nb\n"
+  },
+  {
+    "start": "plain",
+    "expected": "plain"
+  }
+]
