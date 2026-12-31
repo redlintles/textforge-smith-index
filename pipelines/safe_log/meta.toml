@@ -1,0 +1,16 @@
+name = "safe_log"
+version = "0.1.0"
+author = "redlintles"
+description = "Removes terminal colors and masks personal data in a log before you share it"
+min_version = "0.5.0"
+read_mode = "line"
+limitations = [
+  "does not mask names, addresses, birth dates, passwords or keys",
+  "phone numbers without a + are only recognized in the Brazilian format with an area code",
+  "recognizes by format only: other numbers with the same shape are masked, and unusual spellings are missed",
+  "does not resolve carriage returns: a progress bar leaves every step it drew",
+]
+
+[dependencies]
+strip_ansi = "^0.1.0"
+mask_pii = "^0.1.0"
