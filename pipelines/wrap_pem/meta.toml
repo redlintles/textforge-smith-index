@@ -1,0 +1,10 @@
+name = "wrap_pem"
+version = "0.1.0"
+author = "redlintles"
+description = "Breaks a long base64 text into lines of 64 characters, as in PEM keys and certificates"
+min_version = "0.5.0"
+read_mode = "chunk-64"
+limitations = [
+  "expects the base64 in a single line: line breaks already in the text count as characters and leave uneven lines",
+  "does not add the BEGIN and END lines, nor check that the text is valid base64",
+]

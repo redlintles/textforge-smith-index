@@ -1,0 +1,3 @@
+// Each run receives 64 characters. A line break that came with the text goes away.
+rmws;
+raw '(.)\z' "$1\n";
