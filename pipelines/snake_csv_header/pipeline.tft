@@ -1,0 +1,17 @@
+// A separator inside quotes belongs to the name: "Total, net" is one column. Each
+// pass takes one separator out of each quoted name.
+rmapd quoted add '"[^",;|\t]*"' '$0';
+rmapd quoted add '"([^",;|\t]*)[,;|\t]([^"]*)"' '"$1 $2"';
+// The steps for the header. A NUL holds the place of a tab, which jsnc would
+// take for a space between words.
+blk header assoc iter 20 times rmape quoted;
+blk header assoc tasc;
+blk header assoc raw '([a-z0-9])([A-Z])' '$1 $2';
+blk header assoc raw "\t" "\0";
+blk header assoc raw '[^a-zA-Z0-9,;|\x00]+' ' ';
+blk header assoc raw ' ?([,;|\x00]) ?' '$1';
+blk header assoc jsnc;
+blk header assoc raw '\x00' "\t";
+// Only the first line goes through them. An empty file has none, so tryi skips it.
+blk first assoc tryi onln 0 apply cblk header;
+cblk first;
