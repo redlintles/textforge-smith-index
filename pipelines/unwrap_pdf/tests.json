@@ -28,6 +28,14 @@
     "expected": "informação\n"
   },
   {
+    "start": "(1) one\n(2) two\na) x\nb) y\n◦ z",
+    "expected": "(1) one\n(2) two\na) x\nb) y\n◦ z\n"
+  },
+  {
+    "start": "日本\n語です",
+    "expected": "日本語です\n"
+  },
+  {
     "start": "\n\n\nstart\n\n\n\nend",
     "expected": "start\n\nend\n"
   }
