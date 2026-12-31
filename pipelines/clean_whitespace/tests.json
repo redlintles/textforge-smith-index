@@ -1,0 +1,30 @@
+[
+  {
+    "start": "a  \r\nb\t\r\n\r\n\r\n\r\nc",
+    "expected": "a\nb\n\nc\n"
+  },
+  {
+    "start": "\n\n  first\n",
+    "expected": "  first\n"
+  },
+  {
+    "start": "a  b\n\n\n",
+    "expected": "a  b\n"
+  },
+  {
+    "start": "",
+    "expected": ""
+  },
+  {
+    "start": "  \n \n",
+    "expected": ""
+  },
+  {
+    "start": "one\rtwo",
+    "expected": "one\ntwo\n"
+  },
+  {
+    "start": "a\n \n \n \nb\n",
+    "expected": "a\n\nb\n"
+  }
+]

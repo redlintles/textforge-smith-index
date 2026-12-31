@@ -1,0 +1,10 @@
+// A single line ending convention: \n.
+raw "\r\n?" "\n";
+// Whitespace at the end of each line (all of \s, except the line break).
+raw '(?m)[\s--\n]+$' '';
+// At most one blank line in a row, and none at the start.
+raw "\n{3,}" "\n\n";
+raw '\A\n+' '';
+// Exactly one line break at the end; an empty text stays empty.
+raw '\n+\z' '';
+raw '([^\n])\z' "$1\n";

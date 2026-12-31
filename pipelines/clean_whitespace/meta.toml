@@ -1,0 +1,10 @@
+name = "clean_whitespace"
+version = "0.1.0"
+author = "redlintles"
+description = "Removes trailing spaces and extra blank lines, and normalizes line endings"
+min_version = "0.5.0"
+read_mode = "all"
+limitations = [
+  "removes the two trailing spaces that mean a line break in Markdown",
+  "keeps indentation and repeated spaces inside a line",
+]
