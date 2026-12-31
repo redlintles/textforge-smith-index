@@ -1,6 +1,10 @@
-// \x5b is [ and \x5d is ]. Window titles and terminal links (OSC).
-rmp '\x1b\x5d[^\x07\x1b]*(?:\x07|\x1b\\)';
+// \x5b is [ and \x5d is ]. Window titles, terminal links and other codes that
+// carry a text (OSC, DCS, SOS, PM and APC).
+rmp '\x1b[\x5dPX^_][^\x07\x1b]*(?:\x07|\x1b\\)';
 // Colors, cursor movements and screen clearing (CSI).
 rmp '(?:\x1b\x5b|\x{9b})[0-?]*[ -/]*[@-~]';
 // Short sequences, such as switching the character set, and a loose ESC.
 rmp '\x1b(?:[ -/]*[0-~])?';
+// A backspace erases the character before it, as in the bold text of man pages.
+iter 4 times rmp '[^\x08]\x08';
+rmp '\x08';
