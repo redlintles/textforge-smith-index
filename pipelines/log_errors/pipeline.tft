@@ -1,4 +1,10 @@
-// Uppercase levels anywhere in the line; lowercase ones only where they are
-// clearly a level: level=error, "severity":"warn", [error], error:. A color
-// code stuck to the level does not get in the way.
-klm '(?:\b|\x1b\x5b[0-9;]*m)(?:WARN|WARNING|ERROR|FATAL|CRITICAL|PANIC)\b|(?i:\b(?:level|lvl|severity)\x22?\s*[=:]\s*\x22?(?:warn|warning|err|error|fatal|critical|panic)\b)|(?i:[\[<](?:warn|warning|error|fatal|critical|panic)[\]>])|(?i:^\s*(?:warn|warning|error|fatal|critical|panic):)';
+// Colors may surround the level without getting in the way.
+val color = '(?:\x1b\x5b[0-9;]*m)*';
+val level = '(?:warn|warning|err|error|crit|critical|severe|fatal|panic|alert|emerg|emergency)';
+// Uppercase levels count anywhere in the line. Lowercase ones only where they
+// are clearly a level:
+//   ERROR   level=error  "severity": "warn"   [error]
+//   error: or error[E0001]:, at the start, after a file name or after a time
+//   10:00:00 error
+//   TypeError: and java.io.IOException:
+klm '(?:\b|\x1b\x5b[0-9;]*m)(?:WARN|WARNING|ERR|ERROR|CRIT|CRITICAL|SEVERE|FATAL|PANIC|ALERT|EMERG|EMERGENCY)\b|(?i:\b(?:level|levelname|lvl|severity)[\x22\x27]?\s*[=:]\s*[\x22\x27]?{{color}}{{level}}\b)|(?i:[\x5b<]{{color}}{{level}}{{color}}[\x5d>])|(?i:(?:^|[\d:Z\x5d]\s+){{color}}\s*{{level}}(?:\x5b\w+\x5d)?{{color}}:)|(?i:\d:\d\d(?:[.,]\d+)?(?:Z|[+-]\d\d:?\d\d)?\x5d?\s+{{color}}{{level}}\b)|\b[\w.$]*(?:Error|Exception):';
