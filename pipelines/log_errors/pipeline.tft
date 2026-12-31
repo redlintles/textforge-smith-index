@@ -1,0 +1,4 @@
+// Uppercase levels anywhere in the line; lowercase ones only where they are
+// clearly a level: level=error, "severity":"warn", [error], error:. A color
+// code stuck to the level does not get in the way.
+klm '(?:\b|\x1b\x5b[0-9;]*m)(?:WARN|WARNING|ERROR|FATAL|CRITICAL|PANIC)\b|(?i:\b(?:level|lvl|severity)\x22?\s*[=:]\s*\x22?(?:warn|warning|err|error|fatal|critical|panic)\b)|(?i:[\[<](?:warn|warning|error|fatal|critical|panic)[\]>])|(?i:^\s*(?:warn|warning|error|fatal|critical|panic):)';
