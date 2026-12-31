@@ -1,5 +1,8 @@
-emj '(?i)[a-z0-9_](?:[a-z0-9._%+-]*[a-z0-9_%+-])?@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}' "\n";
+// So that an accent is part of its letter, however it was written.
+unorm nfc;
+emj '(?i)[\p{Latin}0-9_](?:[\p{Latin}0-9._%+\x27-]*[\p{Latin}0-9_%+-])?@(?:[\p{Latin}0-9](?:[\p{Latin}0-9-]*[\p{Latin}0-9])?\.)+(?:xn--[a-z0-9-]+|\p{Latin}{2,})' "\n";
 // Maria@Example.com and maria@example.com are the same address in practice.
 tla;
 uniqln;
+// One line break at the end, unless nothing was found.
 raw '([^\n])\z' "$1\n";

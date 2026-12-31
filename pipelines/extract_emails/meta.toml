@@ -1,10 +1,10 @@
 name = "extract_emails"
-version = "0.1.0"
+version = "0.1.1"
 author = "redlintles"
 description = "Lists the email addresses found in a text, one per line and without repetition"
 min_version = "0.5.0"
 read_mode = "all"
 limitations = [
   "addresses come out in lowercase",
-  "only recognizes addresses with ASCII letters, and does not check that they exist",
+  "only recognizes addresses written with Latin letters, and does not check that they exist",
 ]
