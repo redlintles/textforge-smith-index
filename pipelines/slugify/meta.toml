@@ -1,0 +1,10 @@
+name = "slugify"
+version = "0.1.0"
+author = "redlintles"
+description = "Turns each line into a slug for URLs and file names"
+min_version = "0.5.0"
+read_mode = "line"
+limitations = [
+  "text in non-Latin scripts disappears, and a line that has only that becomes empty",
+  "different titles can produce the same slug",
+]

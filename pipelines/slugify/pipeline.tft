@@ -1,0 +1,6 @@
+// nfkc replaces compatibility forms (º, ﬁ, wide letters) with the common ones.
+unorm nfkc;
+tasc;
+tla;
+raw '[^a-z0-9]+' '-';
+raw '^-+|-+$' '';
