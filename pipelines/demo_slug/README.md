@@ -1,6 +1,6 @@
 # demo_slug
 
-Pipeline de demonstração do textforge-smith. Limpa os espaços do texto, põe a primeira letra em maiúscula e acrescenta uma assinatura no fim.
+Demonstration pipeline for textforge-smith. It cleans up the spaces in the text, capitalizes the first letter and adds a signature at the end.
 
 ```sh
 echo "red   Orange" | txfs exec -p demo_slug
@@ -10,9 +10,9 @@ echo "red   Orange" | txfs exec -p demo_slug
 Red Orange — processed by TextForge!!
 ```
 
-## Limitações
+## Limitations
 
-- **Junta tudo numa linha só.** Quebras de linha, tabs e espaços repetidos viram um único espaço. Não use num texto cujas linhas importam.
-- **Só a primeira letra muda.** As outras palavras ficam como estão, e "ÉLAN" continua "ÉLAN".
-- **Uma entrada vazia não fica vazia.** O resultado é só a assinatura.
-- **É feito para o modo `all`.** Em `line`, cada linha recebe a sua assinatura, inclusive as vazias.
+- **It joins everything into one line.** Line breaks, tabs and repeated spaces become a single space. Do not use it on text whose lines matter.
+- **Only the first letter changes.** The other words stay as they are, and "ÉLAN" is still "ÉLAN".
+- **An empty input does not stay empty.** The result is only the signature.
+- **It is made for the `all` mode.** In `line`, every line gets its own signature, even the empty ones.

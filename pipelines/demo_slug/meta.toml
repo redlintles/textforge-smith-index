@@ -1,11 +1,11 @@
 name = "demo_slug"
-version = "0.1.2"
+version = "0.1.3"
 author = "redlintles"
 description = "A pipeline for demonstration of textforge smith"
 min_version = "0.4.0"
 read_mode = "all"
 limitations = [
-  "junta tudo numa linha só: quebras de linha e espaços repetidos viram um espaço",
-  "só a primeira letra do texto vira maiúscula",
-  "com uma entrada vazia, devolve só a assinatura",
+  "joins everything into one line: line breaks and repeated spaces become one space",
+  "only the first letter of the text is capitalized",
+  "an empty input returns only the signature",
 ]
