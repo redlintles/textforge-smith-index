@@ -32,6 +32,10 @@
     "expected": "top\n\nx\n"
   },
   {
+    "start": "<script>var a = '<!--';</script><p>kept</p><!-- <script> --><p>also</p>",
+    "expected": "kept\n\nalso\n"
+  },
+  {
     "start": "<ul><li><a href='#'><div>Top</div></a></li><li></li><li>b</li></ul>",
     "expected": "- Top\n- b\n"
   },
