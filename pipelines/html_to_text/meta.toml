@@ -1,0 +1,17 @@
+name = "html_to_text"
+version = "0.1.0"
+author = "redlintles"
+description = "Turns HTML into clean plain text, with plain quotes and spaces"
+min_version = "0.5.0"
+read_mode = "all"
+limitations = [
+  "joins repeated spaces and line breaks everywhere, including inside <pre>",
+  "link addresses and image descriptions are dropped",
+  "only sees the HTML it receives: text created by JavaScript does not appear",
+  "removes direction marks, which can change how Arabic or Hebrew mixed with Latin text is displayed",
+]
+
+[dependencies]
+strip_html = "^0.1.0"
+fix_typography = "^0.1.0"
+clean_whitespace = "^0.1.0"

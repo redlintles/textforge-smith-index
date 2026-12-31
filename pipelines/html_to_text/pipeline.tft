@@ -1,0 +1,4 @@
+// strip_html goes first: entities such as &ldquo; only become characters there.
+ppjn ../strip_html/pipeline.tfb;
+ppjn ../fix_typography/pipeline.tfb;
+ppjn ../clean_whitespace/pipeline.tfb;
