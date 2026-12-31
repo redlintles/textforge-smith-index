@@ -1,0 +1,11 @@
+name = "mask_pii"
+version = "0.1.0"
+author = "redlintles"
+description = "Replaces emails, phone numbers, cards, CPFs and CNPJs with labels"
+min_version = "0.5.0"
+read_mode = "line"
+limitations = [
+  "does not mask names, addresses, birth dates, passwords or keys",
+  "phone numbers without a + are only recognized in the Brazilian format with an area code",
+  "recognizes by format only: other numbers with the same shape are masked, and unusual spellings are missed",
+]
