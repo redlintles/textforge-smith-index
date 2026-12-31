@@ -1,0 +1,5 @@
+emj '(?i)[a-z0-9_](?:[a-z0-9._%+-]*[a-z0-9_%+-])?@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}' "\n";
+// Maria@Example.com and maria@example.com are the same address in practice.
+tla;
+uniqln;
+raw '([^\n])\z' "$1\n";
