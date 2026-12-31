@@ -1,0 +1,5 @@
+// unwrap_pdf goes first because it uses the soft hyphen at the end of a line to
+// join the word, and fix_typography would remove it.
+ppjn ../unwrap_pdf/pipeline.tfb;
+ppjn ../fix_typography/pipeline.tfb;
+ppjn ../clean_whitespace/pipeline.tfb;

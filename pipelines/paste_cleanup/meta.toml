@@ -1,0 +1,17 @@
+name = "paste_cleanup"
+version = "0.1.0"
+author = "redlintles"
+description = "Cleans up text pasted from a PDF or a word processor"
+min_version = "0.5.0"
+read_mode = "all"
+limitations = [
+  "joins every line of a paragraph: do not use it on code, poems, addresses or tables",
+  "a word with a real hyphen at the end of a line loses it: 'well-' + 'known' becomes 'wellknown'",
+  "does not remove page headers, footers or page numbers, nor fix text in columns",
+  "removes direction marks, which can change how Arabic or Hebrew mixed with Latin text is displayed",
+]
+
+[dependencies]
+unwrap_pdf = "^0.1.0"
+fix_typography = "^0.1.0"
+clean_whitespace = "^0.1.0"
