@@ -1,0 +1,18 @@
+[
+  {
+    "start": "<p>&ldquo;It&rsquo;s here&hellip;&rdquo;</p><p>a&nbsp;b</p>",
+    "expected": "\"It's here...\"\n\na b\n"
+  },
+  {
+    "start": "<div>one&#8203;two</div>",
+    "expected": "onetwo\n"
+  },
+  {
+    "start": "<p>a</p><p>&#8203;</p><p>b</p>",
+    "expected": "a\n\nb\n"
+  },
+  {
+    "start": "",
+    "expected": ""
+  }
+]
