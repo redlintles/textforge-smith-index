@@ -1,13 +1,22 @@
 // One instruction at a time, not a replacement map: a map takes whichever starts
 // first, and in "10 4111-1111-..." a phone would win and expose half of the card.
-raw '(?i)[a-z0-9_](?:[a-z0-9._%+-]*[a-z0-9_%+-])?@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}' '[EMAIL]';
+raw '(\\[nrt])?[^\s@<>()\x5b\x5d,;:|\x22=/\\]+@(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+\p{L}(?:[\p{L}\p{N}-]*[\p{L}\p{N}])' '$1[EMAIL]';
+// A number may come right after an underscore or an escaped line break, as in
+// "cpf_123..." and "\n123...". Between its groups there may be a space, a dot or a
+// hyphen, including the ones that web pages use.
+val start = '(\b|_|\\[nrt])';
+val sep = '[ .\x{A0}\x{2010}-\x{2013}-]';
 // CNPJ with punctuation, including the format with letters.
-raw '\b[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A-Z]{4}-\d{2}\b' '[CNPJ]';
-raw '\b\d{3}\.\d{3}\.\d{3}-\d{2}\b' '[CPF]';
+raw '{{start}}[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A-Z]{4}-\d{2}\b' '$1[CNPJ]';
+raw '{{start}}(?:\d{3}\.\d{3}\.\d{3}|\d{9})-\d{2}\b' '$1[CPF]';
 // Cards: four groups, Amex (4-6-5) or 16 digits in a row.
-raw '\b\d{4}[ -]\d{4}[ -]\d{4}[ -]\d{4}\b|\b3[47]\d{2}[ -]?\d{6}[ -]?\d{5}\b|\b[2-6]\d{15}\b' '[CARD]';
-// Phones: international ones with +, and Brazilian ones with an area code.
-raw '\+[1-9]\d{7,14}\b|\+\d{1,3}(?:[ .-]?\(\d{1,4}\)|[ .-]\d{1,5})(?:[ .-]?\d{2,5}){1,4}\b' '[PHONE]';
-raw '\(0?[1-9]\d\)[ .-]?9?[ .-]?\d{4}[ .-]?\d{4}\b|\b0?[1-9]\d[ .-]9?[ .-]?\d{4}-\d{4}\b|\b0?[1-9]\d[ .-]9\d{4}[ .]\d{4}\b' '[PHONE]';
+raw '{{start}}(?:\d{4}(?:{{sep}}\d{4}){3}|3[47]\d{2}{{sep}}?\d{6}{{sep}}?\d{5}|[2-6]\d{15})\b' '$1[CARD]';
+// Phones: international ones with +. Dots need three groups or a long number, so
+// that +46.6333094 can still be a coordinate.
+raw '\+[1-9]\d{7,14}\b|\+\d{1,3}(?:(?:\.\d{2,5}){2,4}|\.\d{9,12})\b' '[PHONE]';
+raw '\+\d{1,3}(?:[ -]?\(\d{1,4}\)|[ \x{A0}\x{2010}-\x{2013}-]\d{1,5})(?:{{sep}}?\d{2,5}){1,4}\b' '[PHONE]';
+// Brazilian ones, with an area code, or with the country code and no +.
+raw '\(0?[1-9]\d\){{sep}}?9?{{sep}}?\d{4}{{sep}}?\d{4}\b' '[PHONE]';
+raw '{{start}}(?:0?[1-9]\d{{sep}}9?{{sep}}?\d{4}[\x{2010}-\x{2013}-]\d{4}|0?[1-9]\d{{sep}}9\d{4}[ .\x{A0}]\d{4}|55[1-9]\d9\d{8})\b' '$1[PHONE]';
 // Eleven digits in a row may be a CPF or a mobile number with its area code.
-raw '\b\d{11}\b' '[CPF_OR_PHONE]';
+raw '{{start}}\d{11}\b' '$1[CPF_OR_PHONE]';
