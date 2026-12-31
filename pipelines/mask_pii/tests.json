@@ -28,6 +28,10 @@
     "expected": "[EMAIL]\n[EMAIL]\n"
   },
   {
+    "start": "order 10 4111-1111-1111-1111 paid",
+    "expected": "order 10 [CARD] paid"
+  },
+  {
     "start": "555-123-4567 v1.2.3-45",
     "expected": "555-123-4567 v1.2.3-45"
   }

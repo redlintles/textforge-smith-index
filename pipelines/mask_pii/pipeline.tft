@@ -1,3 +1,5 @@
+// One instruction at a time, not a replacement map: a map takes whichever starts
+// first, and in "10 4111-1111-..." a phone would win and expose half of the card.
 raw '(?i)[a-z0-9_](?:[a-z0-9._%+-]*[a-z0-9_%+-])?@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}' '[EMAIL]';
 // CNPJ with punctuation, including the format with letters.
 raw '\b[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A-Z]{4}-\d{2}\b' '[CNPJ]';
