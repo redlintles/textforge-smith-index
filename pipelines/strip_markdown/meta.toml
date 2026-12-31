@@ -1,0 +1,11 @@
+name = "strip_markdown"
+version = "0.1.0"
+author = "redlintles"
+description = "Removes Markdown formatting and keeps the text"
+min_version = "0.5.0"
+read_mode = "all"
+limitations = [
+  "link and image addresses are dropped; only their text stays",
+  "symbols such as * and _ are also removed inside code",
+  "table cells keep the | between them, and inline HTML is not removed",
+]
