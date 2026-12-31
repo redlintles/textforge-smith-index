@@ -5,9 +5,10 @@
 ## Usar um pipeline
 
 ```sh
-txfs list --remote                  # o que existe aqui
-txfs info demo_slug                 # detalhes, com o modo de leitura
-echo "banana" | txfs exec demo_slug # baixa, se preciso, e executa
+txfs list --remote                     # o que existe aqui
+txfs info demo_slug                    # detalhes, com o modo de leitura e as limitações
+txfs info demo_slug --readme           # a explicação completa
+echo "banana" | txfs exec -p demo_slug # baixa, se preciso, e executa
 ```
 
 Um pipeline pode ler e gravar arquivos no seu computador. Antes de executar um de alguém que você não conhece, leia o `pipeline.tft` dele.
@@ -16,7 +17,7 @@ Um pipeline pode ler e gravar arquivos no seu computador. Antes de executar um d
 
 Pipelines novos e versões novas entram só por pull request, que o `txfs` abre por você.
 
-1. Crie uma pasta com o `meta.toml`, o `pipeline.tft` e o `tests.json`, como descrito abaixo.
+1. Crie uma pasta com o `meta.toml`, o `README.md`, o `pipeline.tft` e o `tests.json`, como descrito abaixo.
 2. Confira tudo sem enviar nada:
 
    ```sh
@@ -35,7 +36,8 @@ O `txfs` gera o `pipeline.tfb`, roda os testes e mostra o link do pull request. 
 
 ```text
 pipelines/<nome>/
-  meta.toml       descrição e dependências
+  meta.toml       descrição, limitações e dependências
+  README.md       explicação para quem vai usar
   pipeline.tft    a versão em texto
   pipeline.tfb    o bytecode, gerado pelo txfs upload
   tests.json      os testes
@@ -48,6 +50,9 @@ author = "seu_usuario"
 description = "O que o pipeline faz"
 min_version = "0.4.0"        # TextForge mais antigo que o executa
 read_mode = "line"           # como o texto é entregue ao pipeline
+limitations = [              # avisos curtos; [] se não houver
+  "só reconhece datas no formato dd/mm/aaaa",
+]
 
 [dependencies]               # só se ele usar ppjn
 outro_pipeline = "^1.0.0"
@@ -60,6 +65,8 @@ outro_pipeline = "^1.0.0"
 | `chunk-N` | uma vez a cada N caracteres, como `chunk-4096` |
 
 Escolha o modo para o qual o pipeline foi feito: o mesmo pipeline pode dar outro resultado em outro modo.
+
+O `txfs` mostra as `limitations` a cada execução, então ponha ali o que pode dar um resultado inesperado. O `README.md` explica o pipeline por inteiro, com um exemplo de entrada e saída. O [demo_slug](pipelines/demo_slug) serve de modelo.
 
 Para usar outro pipeline do índice, escreva `ppjn ../outro_pipeline/pipeline.tfb;` e declare-o em `[dependencies]`.
 
