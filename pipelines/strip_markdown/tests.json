@@ -36,6 +36,18 @@
     "expected": "bold with inner text"
   },
   {
+    "start": "_**a**_ **b**c x**2 `` ` ``",
+    "expected": "a bc x**2 `"
+  },
+  {
+    "start": "see [the\nbook](x) and **two\nlines** [](y)[![CI]][z]\n\n*a\n\nb*",
+    "expected": "see the\nbook and two\nlines ![CI]\n\n*a\n\nb*"
+  },
+  {
+    "start": "a[^1] ![b][i] <c@d.co>\\\n\\<e\\$\n\n[^1]: note\n[Note]: this is text\n[i]:x.png 'T'\n",
+    "expected": "a[^1] b c@d.co\n<e$\n\n[^1]: note\n[Note]: this is text\n"
+  },
+  {
     "start": "C:\\\\*dir* \\\\\\* \\(x\\)",
     "expected": "C:\\dir \\* (x)"
   },
