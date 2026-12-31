@@ -16,6 +16,10 @@
     "expected": "joe_1@a-b.io\nz@z.dev\n"
   },
   {
+    "start": "O'Brien@x.com, 'q@x.com' José@exämple.com José@exämple.com",
+    "expected": "o'brien@x.com\nq@x.com\njosé@exämple.com\n"
+  },
+  {
     "start": "",
     "expected": ""
   }
