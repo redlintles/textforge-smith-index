@@ -1,0 +1,11 @@
+name = "unwrap_pdf"
+version = "0.1.0"
+author = "redlintles"
+description = "Joins the broken lines of text copied from a PDF back into paragraphs"
+min_version = "0.5.0"
+read_mode = "all"
+limitations = [
+  "a word with a real hyphen at the end of a line loses it: 'well-' + 'known' becomes 'wellknown'",
+  "joins every line of a paragraph: do not use it on code, poems, addresses or tables",
+  "does not remove page headers, footers or page numbers, nor fix text in columns",
+]
