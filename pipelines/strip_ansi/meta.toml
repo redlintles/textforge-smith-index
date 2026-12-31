@@ -1,0 +1,9 @@
+name = "strip_ansi"
+version = "0.1.0"
+author = "redlintles"
+description = "Removes terminal colors and control sequences from captured output"
+min_version = "0.5.0"
+read_mode = "line"
+limitations = [
+  "does not resolve carriage returns: a progress bar leaves every step it drew",
+]
