@@ -1,0 +1,30 @@
+[
+  {
+    "start": "“It’s here…”",
+    "expected": "\"It's here...\""
+  },
+  {
+    "start": "a b　c",
+    "expected": "a b c"
+  },
+  {
+    "start": "﻿zero​width soft­hyphen",
+    "expected": "zerowidth softhyphen"
+  },
+  {
+    "start": "non‑breaking – dash — «ok»",
+    "expected": "non-breaking – dash — «ok»"
+  },
+  {
+    "start": "one two",
+    "expected": "one\ntwo"
+  },
+  {
+    "start": "👩‍💻",
+    "expected": "👩‍💻"
+  },
+  {
+    "start": "‚a‘ „b“",
+    "expected": "'a' \"b\""
+  }
+]
