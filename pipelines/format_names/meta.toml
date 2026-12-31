@@ -1,0 +1,11 @@
+name = "format_names"
+version = "0.1.0"
+author = "redlintles"
+description = "Capitalizes names written all in uppercase or all in lowercase"
+min_version = "0.5.0"
+read_mode = "line"
+limitations = [
+  "names that already mix uppercase and lowercase are not corrected, so that McDonald stays right",
+  "only knows the Portuguese particles da, de, do, das, dos and e",
+  "initials and names such as McDonald lose their capitals when the whole line is in uppercase",
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "start": "MARIA DA SILVA",
+    "expected": "Maria da Silva"
+  },
+  {
+    "start": "maria e joão dos santos",
+    "expected": "Maria e João dos Santos"
+  },
+  {
+    "start": "Ronald McDonald\nMcDonald's\n",
+    "expected": "Ronald McDonald\nMcDonald's\n"
+  },
+  {
+    "start": "JOSÉ D'ÁVILA\nana-maria o’neil\n",
+    "expected": "José D'Ávila\nAna-Maria O’Neil\n"
+  },
+  {
+    "start": "JOÃO PAULO II\n\n  \nMARIA E. LIMA\r\n",
+    "expected": "João Paulo II\n\n  \nMaria E. Lima\r\n"
+  },
+  {
+    "start": "Maria Da Silva",
+    "expected": "Maria da Silva"
+  },
+  {
+    "start": "JOÃO DAS NEVES E DOS SANTOS",
+    "expected": "João das Neves e dos Santos"
+  },
+  {
+    "start": "JOHN MCDONALD'S",
+    "expected": "John Mcdonald's"
+  },
+  {
+    "start": "ÉLAN\n",
+    "expected": "Élan\n"
+  }
+]
