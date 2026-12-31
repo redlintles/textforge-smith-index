@@ -1,0 +1,34 @@
+[
+  {
+    "start": "First Name,Último Acesso,\"Total, net\",userID\r\nAna B,1,\"X, Y\",Z z\r\n",
+    "expected": "first_name,ultimo_acesso,total_net,user_id\r\nAna B,1,\"X, Y\",Z z\r\n"
+  },
+  {
+    "start": "A B\tC-D\n X Y\t2",
+    "expected": "a_b\tc_d\n X Y\t2"
+  },
+  {
+    "start": "Id;;Full name ;%\n1;2;3;4\n",
+    "expected": "id;;full_name;\n1;2;3;4\n"
+  },
+  {
+    "start": "\"First, Middle, Last\",\"B \"\"q, r\"\" s\",c\n1",
+    "expected": "first_middle_last,b_q_r_s,c\n1"
+  },
+  {
+    "start": "",
+    "expected": ""
+  },
+  {
+    "start": "﻿Only",
+    "expected": "only"
+  },
+  {
+    "start": "\nA B\n",
+    "expected": "\nA B\n"
+  },
+  {
+    "start": "createdAt|x_y|2nd Col\n",
+    "expected": "created_at|x_y|2nd_col\n"
+  }
+]

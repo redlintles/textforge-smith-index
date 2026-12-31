@@ -1,0 +1,11 @@
+name = "snake_csv_header"
+version = "0.1.0"
+author = "redlintles"
+description = "Turns the header of a CSV file into snake_case and leaves the data alone"
+min_version = "0.5.0"
+read_mode = "all"
+limitations = [
+  "symbols and letters outside the Latin alphabet disappear, so a column can end up without a name",
+  "different columns can end up with the same name",
+  "the header must be the first line, and a name in quotes cannot contain a line break",
+]
