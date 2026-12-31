@@ -1,5 +1,5 @@
 name = "mask_pii"
-version = "0.1.0"
+version = "0.1.1"
 author = "redlintles"
 description = "Replaces emails, phone numbers, cards, CPFs and CNPJs with labels"
 min_version = "0.5.0"

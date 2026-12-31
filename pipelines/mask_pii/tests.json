@@ -32,6 +32,22 @@
     "expected": "order 10 [CARD] paid"
   },
   {
+    "start": "o'brien@x.com joséb@x.com log\\na@b.co",
+    "expected": "[EMAIL] [EMAIL] log\\n[EMAIL]"
+  },
+  {
+    "start": "cpf_12345678909 a\\n11912345678 123456789-09",
+    "expected": "cpf_[CPF_OR_PHONE] a\\n[CPF_OR_PHONE] [CPF]"
+  },
+  {
+    "start": "4111.1111.1111.1111 11 91234‑5678 5511912345678",
+    "expected": "[CARD] [PHONE] [PHONE]"
+  },
+  {
+    "start": "lat -23.5505199, +46.6333094 +1.415.555.2671 +1.4155552671",
+    "expected": "lat -23.5505199, +46.6333094 [PHONE] [PHONE]"
+  },
+  {
     "start": "555-123-4567 v1.2.3-45",
     "expected": "555-123-4567 v1.2.3-45"
   }
