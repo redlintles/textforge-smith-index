@@ -15,22 +15,29 @@ rmape hide;
 rmp '\A---\n(?s:.*?)\n---\n';
 dlm '^[ \t]*(?:```|~~~)';
 dlm '^ {0,3}(?:=+|(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})$';
-dlm '^[ \t]*\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)+\|?[ \t]*$';
-dlm '^ {0,3}\x5b[^\]]+\]:[ \t]+\S';
+dlm '^[ \t]*(?:\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)+\|?|\|[ \t]*:?-+:?[ \t]*\|)[ \t]*$';
+dlm '^ {0,3}\x5b[^\]^][^\]]*\]:[ \t]*\S+(?:[ \t]+(?:\x22.*\x22|\x27.*\x27|\(.*\)))?[ \t]*$';
 // Marks at the start of the line.
 rmp '(?m)^(?: {0,3}>[ \t]?)+';
 raw '(?m)^ {0,3}#{1,6}[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$' '$1';
 raw '(?m)^([ \t]*)[*+][ \t]+' '$1- ';
-// Only the text of images and links stays.
-raw '!\[([^\]\n]*)\]\((?:[^()\n]|\([^()\n]*\))*\)' '$1';
-raw '\[([^\]\n]+)\]\((?:[^()\n]|\([^()\n]*\))*\)' '$1';
-raw '\[([^\]\n]+)\]\x5b[^\]\n]*\]' '$1';
-raw '<((?:https?://|mailto:)[^>\s]+)>' '$1';
+// Only the text of images and links stays. A text may continue on the next line,
+// but not after a blank one. Images go first, since a link may contain one.
+val text = '((?:\n?[^\x5b\x5d\n]|\n?\x5b[^\x5b\x5d\n]*\x5d)*)';
+val address = '\((?:[^()\n]|\([^()\n]*\)|\n[^()\n])*\n?\)';
+raw '!\[{{text}}\]{{address}}' '$1';
+raw '!\[{{text}}\]\x5b[^\]\n]*\]' '$1';
+raw '\[{{text}}\]{{address}}' '$1';
+raw '\[{{text}}\]\x5b[^\]\n]*\]' '$1';
+raw '<((?:https?://|mailto:)[^>\s]+|[\w.+-]+@[\w.-]+)>' '$1';
 // Emphasis. Repeated because ** may contain *, and *a* *b* share the space.
-raw '`+([^`\n]+)`+' '$1';
+raw '``[ ]?([^\n]+?)[ ]?``' '$1';
+raw '`((?:[^`\n]|\n[^`\n])+)`' '$1';
 raw '~~([^~\n]+)~~' '$1';
-iter 3 times raw '(?m)(^|[^\w*])\*{1,3}([^\s*](?:[^*\n]*[^\s*])?)\*{1,3}([^\w*]|$)' '$1$2$3';
-iter 3 times raw '(?m)(^|[^\w])_{1,3}([^\s_](?:[^_\n]*[^\s_])?)_{1,3}([^\w]|$)' '$1$2$3';
+iter 3 times raw '(?m)(^|[^\w])_{1,3}([^\s_](?:(?:[^_\n]|\n[^_\n])*[^\s_])?)_{1,3}([^\w]|$)' '$1$2$3';
+iter 3 times raw '(?m)(^|[^\w*])\*{1,3}([^\s*](?:(?:[^*\n]|\n[^*\n])*[^\s*])?)\*{1,3}([^\w*]|$)' '$1$2$3';
+// Bold may also be a part of a word.
+raw '\*\*([^\s*](?:(?:[^*\n]|\n[^*\n])*[^\s*])?)\*\*' '$1';
 // Brings the escaped symbols back and removes the other backslashes.
 rmapd show add '\x00/' '\';
 rmapd show add '\x00:' '*';
@@ -39,7 +46,9 @@ rmapd show add "\x00'" '`';
 rmapd show add '\x00=' '#';
 rmapd show add '\x00,' '[';
 rmapd show add '\x00;' ']';
-rmapd show add '\\([{}()+.!|>~-])' '$1';
+rmapd show add '\\([\x22\x27!$%&(),./:;<=>?@^{|}~+-])' '$1';
+// A backslash at the end of the line is a line break.
+rmapd show add '(?m)\\$' '';
 rmape show;
 raw "\n{3,}" "\n\n";
 raw '\A\n+' '';
