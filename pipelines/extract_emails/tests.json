@@ -1,0 +1,22 @@
+[
+  {
+    "start": "Write to Ana@Example.com or bob@test.org. (ana@example.com)",
+    "expected": "ana@example.com\nbob@test.org\n"
+  },
+  {
+    "start": "<a.b+tag@mail.example.co.uk>, x@y",
+    "expected": "a.b+tag@mail.example.co.uk\n"
+  },
+  {
+    "start": "no address here",
+    "expected": ""
+  },
+  {
+    "start": "mailto:joe_1@a-b.io?subject=hi\nz@z.dev",
+    "expected": "joe_1@a-b.io\nz@z.dev\n"
+  },
+  {
+    "start": "",
+    "expected": ""
+  }
+]
