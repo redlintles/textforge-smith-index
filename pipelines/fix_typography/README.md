@@ -10,7 +10,7 @@ echo "“It’s here…”" | txfs exec -p fix_typography
 "It's here..."
 ```
 
-It replaces curly quotes, the ellipsis, the non-breaking hyphen and special spaces (such as the non-breaking one), and removes zero width spaces, BOMs, soft hyphens and direction marks.
+It replaces curly quotes, the ellipsis, the typographic hyphens, the minus sign and special spaces (such as the non-breaking one), and removes zero width spaces, BOMs, soft hyphens and direction marks.
 
 ## Limitations
 
