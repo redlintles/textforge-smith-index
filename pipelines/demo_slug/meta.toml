@@ -1,5 +1,6 @@
 name = "demo_slug"
-version = "0.1.0"
+version = "0.1.1"
 author = "redlintles"
 description = "A pipeline for demonstration of textforge smith"
 min_version = "0.4.0"
+read_mode = "all"

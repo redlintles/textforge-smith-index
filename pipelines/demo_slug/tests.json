@@ -1,22 +1,22 @@
 [
   {
     "start": "banana",
-    "expected": "Banana — processed by Textforge!!"
+    "expected": "Banana — processed by TextForge!!"
   },
   {
     "start": "red Orange",
-    "expected": "RedOrange — processed by Textforge!!"
+    "expected": "Red Orange — processed by TextForge!!"
   },
   {
     "start": "foo bar",
-    "expected": "Foobar — processed by Textforge!!"
+    "expected": "Foo bar — processed by TextForge!!"
   },
   {
     "start": "bar foo",
-    "expected": "Barfoo — processed by Textforge!!"
+    "expected": "Bar foo — processed by TextForge!!"
   },
   {
     "start": "textforge",
-    "expected": "Texforge — processed by Textforge!!"
+    "expected": "Textforge — processed by TextForge!!"
   }
 ]
