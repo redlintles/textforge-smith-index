@@ -1,0 +1,23 @@
+// 0 when the name is all in uppercase or all in lowercase. When it mixes both,
+// false: tryi skips the next steps, and McDonald stays as it is.
+val all = <<findpt '^(?:\P{Lu}*|\P{Ll}*)$'>>;
+tryi tlcc {{all}} 9999;
+tryi ctr {{all}} 9999;
+// The letter after D', L' or O', or after a hyphen: D'Ávila, Ana-Maria. Each pair
+// of lines does one, and tryi skips the ones left over.
+var next = <<findpt '(?:\b[DLO][\x27’]|\p{L}-)\p{Ll}'>>;
+tryi tucs [[ next + 2 + all ]];
+mutv next = <<findpt '(?:\b[DLO][\x27’]|\p{L}-)\p{Ll}'>>;
+tryi tucs [[ next + 2 + all ]];
+mutv next = <<findpt '(?:\b[DLO][\x27’]|\p{L}-)\p{Ll}'>>;
+tryi tucs [[ next + 2 + all ]];
+mutv next = <<findpt '(?:\b[DLO][\x27’]|\p{L}-)\p{Ll}'>>;
+tryi tucs [[ next + 2 + all ]];
+// Portuguese particles stay in lowercase, and numerals in uppercase. Twice, since
+// two particles in a row share the space between them.
+rmapd words add ' D(a|e|o|as|os)\b' ' d$1';
+rmapd words add ' E ' ' e ';
+rmapd words add ' Ii$' ' II';
+rmapd words add ' Iii$' ' III';
+rmapd words add ' Iv$' ' IV';
+iter 2 times rmape words;
