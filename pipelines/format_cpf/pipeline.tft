@@ -1,0 +1,7 @@
+// Where the CPF starts: 0, or false if the line is not made of 11 digits. With
+// false the sums below fail, and tryi leaves the line as it is.
+val at = <<findpt '^[0-9]{11}$'>>;
+// From right to left, so that one insertion does not move the next position.
+tryi ins [[ at + 8 ]] '-';
+tryi ins [[ at + 5 ]] '.';
+tryi ins [[ at + 2 ]] '.';

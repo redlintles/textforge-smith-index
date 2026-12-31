@@ -1,0 +1,10 @@
+name = "format_cpf"
+version = "0.1.0"
+author = "redlintles"
+description = "Puts the punctuation in CPF numbers, one per line"
+min_version = "0.5.0"
+read_mode = "line"
+limitations = [
+  "only formats lines that are exactly 11 digits; the others stay as they are",
+  "does not check the check digits: a phone number with 11 digits is formatted too",
+]
