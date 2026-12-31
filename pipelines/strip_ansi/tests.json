@@ -26,5 +26,17 @@
   {
     "start": "plain",
     "expected": "plain"
+  },
+  {
+    "start": "\u001bP1$r0m\u001b\\x \u001b_app\u001b\\y",
+    "expected": "x y"
+  },
+  {
+    "start": "N\bNA\bAM\bM _\bx",
+    "expected": "NAM x"
+  },
+  {
+    "start": "abc\b\bd",
+    "expected": "ad"
   }
 ]

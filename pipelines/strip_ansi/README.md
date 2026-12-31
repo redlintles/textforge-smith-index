@@ -6,6 +6,8 @@ Removes the escape codes that programs use for colors, cursor movements, window 
 npm test --color=always 2>&1 | txfs exec -p strip_ansi -o test.log
 ```
 
+Backspaces are applied too, so the bold and underlined text of `man` comes out clean.
+
 It works line by line, so it can stay at the end of a long-running command.
 
 ## Limitations
