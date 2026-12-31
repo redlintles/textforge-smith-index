@@ -1,0 +1,11 @@
+tbs;
+// Where to stop hiding. Up to 4 characters: showing them would show everything,
+// so all are hidden. findpt gives 0, or false for a longer value.
+val short = <<findpt '(?s)\A.{1,4}\z'>>;
+val size = <<chars>>;
+blk hide assoc raw '(?s).' '*';
+// tryi skips the step that does not apply: with false, or with a negative number,
+// there is no position to stop at.
+blk mask assoc tryi onck 0 [[ short + 3 ]] apply cblk hide;
+blk mask assoc tryi onck 0 [[ size - 5 ]] apply cblk hide;
+cblk mask;

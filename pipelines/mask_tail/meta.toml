@@ -1,0 +1,10 @@
+name = "mask_tail"
+version = "0.1.0"
+author = "redlintles"
+description = "Hides each line except its last 4 characters"
+min_version = "0.5.0"
+read_mode = "line"
+limitations = [
+  "the result has as many characters as the value, so its length is still visible",
+  "a value with 5 to 8 characters still shows half of it or more",
+]
