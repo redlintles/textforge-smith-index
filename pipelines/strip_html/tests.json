@@ -32,6 +32,22 @@
     "expected": "top\n\nx\n"
   },
   {
+    "start": "<p title=a'b>c<aside>d</aside>e<title>T</title>",
+    "expected": "c\n\nd\n\ne\n"
+  },
+  {
+    "start": "<table><tr><td>a<td>b<tr><td>c</table><![if x]><select><option>1<option>2</select>",
+    "expected": "a b\nc\n\n1\n2\n"
+  },
+  {
+    "start": "x<script>never closed <p>y",
+    "expected": "x\n"
+  },
+  {
+    "start": "a&nbspb &copy 2026 &amp;lt; ?a&copy=1",
+    "expected": "a b © 2026 &lt; ?a&copy=1\n"
+  },
+  {
     "start": "<script>var a = '<!--';</script><p>kept</p><!-- <script> --><p>also</p>",
     "expected": "kept\n\nalso\n"
   },
